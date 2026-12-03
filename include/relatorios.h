@@ -1,3 +1,8 @@
+#ifndef RELATORIOS_H
+#define RELATORIOS_H
+
+#include "tipos.h"
+
 // FROTA
 void dados_frota(struct viatura v);
 void cadastrados_frota(void);
@@ -14,3 +19,5 @@ void pendentes_ocorrencia(void);
 void listar_ocorrencia_viatura_atendimento(void);
 void listar_ocorrencia_tipo_atendimento(void);
 void listar_ocorrencia_data_atendimento(void);
+
+#endif
