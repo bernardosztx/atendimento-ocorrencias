@@ -1,3 +1,4 @@
+#include "../include/utils.h"
 #include "../include/tipos.h"
 
 void maiuscula(str string) {

@@ -3,7 +3,7 @@ LIMPAR = rm
 SRC = ./src/
 INCLUDE = ./include/
 OBJETOS = ./objs/
-EXECUTAVEL = peixonautasystem
+EXECUTAVEL = trabalho
 
 all: $(SRC)main.c menus.o listas.o utils.o arquivos.o relatorios.o consultas.o
 	$(GCC) $(SRC)main.c \
