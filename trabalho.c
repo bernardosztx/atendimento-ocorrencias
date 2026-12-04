@@ -602,7 +602,6 @@ void atender_ocorrencia_atendimento(void) {
     else {
         printf("\n===== OCORRENCIA NAO ATENDIDA =====\n");
     }
-
 }
 
 void listar_ocorrencia_viatura_atendimento(void) {

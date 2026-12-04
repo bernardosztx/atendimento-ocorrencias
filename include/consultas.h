@@ -2,14 +2,17 @@
 #define CONSULTAS_H
 
 // FROTA
-int localizar_frota(int);
-void localizar_codigo_frota();
-void localizar_modelo_frota();
-void baixa_frota();
+no_viatura_t *localizar_frota(no_viatura_t *lista, int codigo);
+void localizar_codigo_frota(no_viatura_t *lista, int codigo);
+void localizar_modelo_frota(no_viatura_t *lista, str modelo);
+baixa_frota(no_viatura_t *lista, int codigo);
 
 // OCORRENCIA
-int localizar_ocorrencia(int);
-void localizar_codigo_ocorrencia();
-void localizar_tipo_ocorrencia();
+no_ocorrencia_t *localizar_ocorrencia(no_ocorrencia_t *lista, int codigo);
+void localizar_codigo_ocorrencia(no_ocorrencia_t *lista, int codigo);
+void localizar_tipo_ocorrencia(no_ocorrencia_t *lista, int tipo);
+
+// ATENDIMENTO
+void atender_ocorrencia_atendimento(no_viatura_t *frota, no_ocorrencia_t *ocorrencias);
 
 #endif

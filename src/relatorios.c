@@ -138,7 +138,7 @@ void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista) {
     printf("\n===== TIPO ENCONTRADO =====\n");
 
     while (lista) {
-        if (tipo == lista -> ocorrencia.tipo) {
+        if (lista -> ocorrencia.status == 0 && tipo == lista -> ocorrencia.tipo) {
             dados_ocorrencia(lista -> ocorrencia, stdout);
         }
         lista = lista -> prox;
