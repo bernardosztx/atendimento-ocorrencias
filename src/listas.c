@@ -1,20 +1,19 @@
 #include "../include/listas.h"
 
 // FROTA
-void inicializar_viatura(controle_viaturas_t *viaturas) {
-    viaturas -> primeiro = NULL;
-    viaturas -> ultimo = NULL;
+void inicializar_viatura(controle_viaturas_t *controle) {
+    controle -> primeiro = NULL;
+    controle -> ultimo = NULL;
 }
 
-void cadastrar_viatura() {
+void cadastrar_viatura(controle_viaturas_t *controle) {
     viatura_t viatura;
-    int qtdviaturas = 0;
 
     printf("\n===== INCLUIR NOVA VIATURA =====\n");
 
-    printf("\nCodigo: %i\n", qtdviaturas + 1); 
-    viatura.codigo = qtdviaturas + 1;
-    // + 1 pois a posicao inicial eh 0 porem o codigo inicial eh 1 entao ele ira gerar, comecando em 1, um codigo unico por viatura
+    printf("\nCodigo: %i\n", controle -> ultimo + 1); 
+    viatura.codigo = controle -> ultimo + 1;
+    // se controle -> ultimo for NULL, é 1 senão, é o código guardado no ultimo + 1
 
     printf("\nTipo (C/M): ");
     scanf("%c", &viatura.tipo);
@@ -36,10 +35,9 @@ void cadastrar_viatura() {
 
     printf("\nValor: ");
     scanf("%f", &viatura.valor);
+    getchar();
 
     viatura.situacao = 1;
-
-    qtdviaturas++;
 }
 
 no_viatura_t *cadastrar_no_viatura(viatura_t viatura) {
@@ -64,19 +62,18 @@ void inserir_no_viatura(controle_viaturas_t *controle, no_viatura_t *no) {
 }
 
 // OCORRENCIA
-void inicializar_ocorrencia(controle_ocorrencias_t *ocorrencias) {
-    ocorrencias -> primeiro = NULL;
-    ocorrencias -> ultimo = NULL;
+void inicializar_ocorrencia(controle_ocorrencias_t *controle) {
+    controle -> primeiro = NULL;
+    controle -> ultimo = NULL;
 }
 
-void cadastrar_ocorrencia() {
+void cadastrar_ocorrencia(controle_ocorrencias_t *controle) {
     ocorrencia_t ocorrencia;
-    int qtdocorrencias = 0;
 
     printf("\n===== INCLUIR NOVA OCORRENCIA =====\n");
 
-    printf("\nCodigo: %i\n", qtdocorrencias + 1);
-    ocorrencia.codigo = qtdocorrencias + 1;
+    printf("\nCodigo: %i\n", controle -> ultimo + 1);
+    ocorrencia.codigo = controle -> ultimo + 1;
 
     printf("\nTipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
     scanf("%i", &ocorrencia.tipo);
@@ -95,8 +92,6 @@ void cadastrar_ocorrencia() {
     ocorrencia.status = 1;
 
     ocorrencia.viatura = 0;
-
-    qtdocorrencias++;
 }
 
 no_ocorrencia_t *cadastrar_no_ocorrencia(ocorrencia_t ocorrencia) {
