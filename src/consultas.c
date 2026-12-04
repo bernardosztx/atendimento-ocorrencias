@@ -20,6 +20,7 @@ void localizar_codigo_frota(no_viatura_t *lista, int codigo) {
 void localizar_modelo_frota(no_viatura_t *lista, str modelo) {
     while (lista) {
         if (!strcmp(modelo, lista -> viatura.modelo)) dados_frota(lista -> viatura, stdout);
+
         lista = lista -> prox;
     }
 }
@@ -39,6 +40,7 @@ void baixa_frota(no_viatura_t *lista, int codigo) {
 no_ocorrencia_t *localizar_ocorrencia(no_ocorrencia_t *lista, int codigo) {
     while (lista) {
         if (codigo == lista -> ocorrencia.codigo) return lista;
+
         lista = lista -> prox;
     }
 
@@ -56,6 +58,7 @@ void localizar_codigo_ocorrencia(no_ocorrencia_t *lista, int codigo) {
 void localizar_tipo_ocorrencia(no_ocorrencia_t *lista, int tipo) {
     while (lista) {
         if (tipo == lista -> ocorrencia.tipo) dados_ocorrencia(lista -> ocorrencia, stdout);
+
         lista = lista -> prox;
     }
 }
@@ -85,5 +88,6 @@ void atender_ocorrencia_atendimento(no_viatura_t *frota, no_ocorrencia_t *ocorre
         posc -> ocorrencia.viatura = viatura;
         printf("\n===== OCORRENCIA ATENDIDA =====\n");
     }
+    
     else {printf("\n===== OCORRENCIA NAO ATENDIDA =====\n");}
 }
