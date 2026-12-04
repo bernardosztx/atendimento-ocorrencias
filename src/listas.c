@@ -42,6 +42,17 @@ void cadastrar_viatura() {
     qtdviaturas++;
 }
 
+no_viatura_t *cadastrar_no_viatura(viatura_t viatura) {
+    no_viatura_t *no = NULL;
+
+    no = malloc(sizeof(no_viatura_t));
+
+    no -> viatura = viatura;
+    no -> prox = NULL;
+
+    return no;
+}
+
 // OCORRENCIA
 void inicializar_ocorrencia(controle_ocorrencia_t *ocorrencias) {
     ocorrencias -> primeiro = NULL;
@@ -74,6 +85,17 @@ void cadastrar_ocorrencia() {
     ocorrencia.status = 1;
 
     ocorrencia.viatura = 0;
-    
+
     qtdocorrencias++;
+}
+
+no_ocorrencia_t *cadastrar_no_ocorrencia(ocorrencia_t ocorrencia) {
+    no_ocorrencia_t *no = NULL;
+
+    no = malloc(sizeof(no_ocorrencia_t));
+
+    no -> ocorrencia = ocorrencia;
+    no -> prox = NULL;
+
+    return no;    
 }
