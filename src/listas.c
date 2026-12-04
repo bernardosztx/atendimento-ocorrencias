@@ -1,5 +1,6 @@
 #include "../include/listas.h"
 #include "../include/utils.h"
+#include <ctype.h>
 
 // FROTA
 void inicializar_viatura(controle_viaturas_t *controle) {
@@ -7,13 +8,15 @@ void inicializar_viatura(controle_viaturas_t *controle) {
     controle -> ultimo = NULL;
 }
 
-void cadastrar_viatura(controle_viaturas_t *controle) {
+viatura_t cadastrar_viatura(controle_viaturas_t *controle) {
     viatura_t viatura;
 
     printf("\n===== INCLUIR NOVA VIATURA =====\n");
 
-    printf("\nCodigo: %i\n", controle -> ultimo + 1); 
-    viatura.codigo = controle -> ultimo + 1;
+    if (controle -> ultimo == NULL) controle -> ultimo -> viatura.codigo = 1;
+    else {controle -> ultimo -> viatura.codigo + 1;}
+
+    printf("\nCodigo: %i\n", controle -> ultimo + 1);
     // se controle -> ultimo for NULL, é 1 senão, é o código guardado no ultimo + 1
 
     printf("\nTipo (C/M): ");
@@ -39,6 +42,8 @@ void cadastrar_viatura(controle_viaturas_t *controle) {
     getchar();
 
     viatura.situacao = 1;
+
+    return viatura;
 }
 
 no_viatura_t *cadastrar_no_viatura(viatura_t viatura) {
@@ -68,13 +73,15 @@ void inicializar_ocorrencia(controle_ocorrencias_t *controle) {
     controle -> ultimo = NULL;
 }
 
-void cadastrar_ocorrencia(controle_ocorrencias_t *controle) {
+ocorrencia_t cadastrar_ocorrencia(controle_ocorrencias_t *controle) {
     ocorrencia_t ocorrencia;
 
     printf("\n===== INCLUIR NOVA OCORRENCIA =====\n");
 
+    if (controle -> ultimo == NULL) controle -> ultimo -> ocorrencia.codigo = 1;
+    else {controle -> ultimo -> ocorrencia.codigo + 1;}
+
     printf("\nCodigo: %i\n", controle -> ultimo + 1);
-    ocorrencia.codigo = controle -> ultimo + 1;
 
     printf("\nTipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
     scanf("%i", &ocorrencia.tipo);
@@ -93,6 +100,8 @@ void cadastrar_ocorrencia(controle_ocorrencias_t *controle) {
     ocorrencia.status = 1;
 
     ocorrencia.viatura = 0;
+
+    return ocorrencia;
 }
 
 no_ocorrencia_t *cadastrar_no_ocorrencia(ocorrencia_t ocorrencia) {

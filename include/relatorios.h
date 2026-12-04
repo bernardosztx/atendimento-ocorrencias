@@ -4,16 +4,16 @@
 #include "tipos.h"
 
 // FROTA
-void dados_frota(struct viatura v);
-void cadastrados_frota();
-void ativas_frota();
-void baixa_frota();
+void dados_frota(viatura_t v, FILE *fp);
+void cadastrados_frota(no_viatura_t *lista);
+void ativas_frota(no_viatura_t *lista);
+void baixa_frota(no_viatura_t *lista);
 
 // OCORRENCIA
-void dados_ocorrencia(struct ocorrencia o);
-void cadastrados_ocorrencia();
-void atendidas_ocorrencia();
-void pendentes_ocorrencia();
+void dados_ocorrencia(ocorrencia_t o, FILE *fp);
+void cadastrados_ocorrencia(no_ocorrencia_t *lista);
+void atendidas_ocorrencia(no_ocorrencia_t *lista);
+void pendentes_ocorrencia(no_ocorrencia_t *lista);
 
 // ATENDIMENTO
 void listar_ocorrencia_viatura_atendimento();

@@ -458,7 +458,6 @@ void dados_ocorrencia(struct ocorrencia o) {
         printf("\nCodigo (Viatura): Aguardando viatura\n");
         printf("\n// ===== // ===== // ===== // ===== //\n");
     }
-    
 }
 
 void cadastrados_ocorrencia(void) {
