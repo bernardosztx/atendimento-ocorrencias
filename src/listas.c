@@ -1,4 +1,5 @@
 #include "../include/listas.h"
+#include "../include/utils.h"
 
 // FROTA
 void inicializar_viatura(controle_viaturas_t *controle) {
