@@ -5,19 +5,19 @@
 
 // FROTA
 void dados_frota(struct viatura v);
-void cadastrados_frota(void);
-void ativas_frota(void);
-void baixa_frota(void);
+void cadastrados_frota();
+void ativas_frota();
+void baixa_frota();
 
 // OCORRENCIA
 void dados_ocorrencia(struct ocorrencia o);
-void cadastrados_ocorrencia(void);
-void atendidas_ocorrencia(void);
-void pendentes_ocorrencia(void);
+void cadastrados_ocorrencia();
+void atendidas_ocorrencia();
+void pendentes_ocorrencia();
 
 // ATENDIMENTO
-void listar_ocorrencia_viatura_atendimento(void);
-void listar_ocorrencia_tipo_atendimento(void);
-void listar_ocorrencia_data_atendimento(void);
+void listar_ocorrencia_viatura_atendimento();
+void listar_ocorrencia_tipo_atendimento();
+void listar_ocorrencia_data_atendimento();
 
 #endif
