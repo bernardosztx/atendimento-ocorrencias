@@ -73,6 +73,7 @@ void sub_menu_frota(controle_viaturas_t *frota) {
             case 5:
                 printf("\nLocalizar codigo: ");
                 scanf("%i", &codigo);
+                getchar();
 
                 baixa_frota(frota -> primeiro, codigo);
                 break;
@@ -141,6 +142,7 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
             case 5:
                 printf("\nLocalizar codigo: ");
                 scanf("%i", &codigo);
+                getchar();
 
                 localizar_codigo_ocorrencia(ocorrencias -> primeiro, codigo);
                 break;
