@@ -7,7 +7,7 @@
 void dados_frota(viatura_t v, FILE *fp);
 void cadastrados_frota(no_viatura_t *lista);
 void ativas_frota(no_viatura_t *lista);
-void baixa_frota(no_viatura_t *lista);
+
 
 // OCORRENCIA
 void dados_ocorrencia(ocorrencia_t o, FILE *fp);
@@ -16,8 +16,8 @@ void atendidas_ocorrencia(no_ocorrencia_t *lista);
 void pendentes_ocorrencia(no_ocorrencia_t *lista);
 
 // ATENDIMENTO
-void listar_ocorrencia_viatura_atendimento();
-void listar_ocorrencia_tipo_atendimento();
-void listar_ocorrencia_data_atendimento();
+void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista);
+void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista);
+void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista);
 
 #endif

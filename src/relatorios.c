@@ -35,15 +35,10 @@ void cadastrados_frota(no_viatura_t *lista) {
 }
 
 void ativas_frota(no_viatura_t *lista) {
-    while (lista -> viatura.situacao == 1) {
-        dados_frota(lista -> viatura, stdout);
-        lista = lista -> prox;
-    }
-}
-
-void baixa_frota(no_viatura_t *lista) {
-while (lista -> viatura.situacao == 0) {
-        dados_frota(lista -> viatura, stdout);
+    while (lista) {
+        if (lista -> viatura.situacao == 1) {
+            dados_frota(lista -> viatura, stdout);
+        }
         lista = lista -> prox;
     }
 }
@@ -100,21 +95,25 @@ void cadastrados_ocorrencia(no_ocorrencia_t *lista) {
 }
 
 void atendidas_ocorrencia(no_ocorrencia_t *lista) {
-    while (lista -> ocorrencia.status == 0) {
-        dados_ocorrencia(lista -> ocorrencia, stdout);
+    while (lista) {
+        if (lista -> ocorrencia.status == 0) {
+            dados_ocorrencia(lista -> ocorrencia, stdout);
+        }
         lista = lista -> prox;
     }
 }
 
 void pendentes_ocorrencia(no_ocorrencia_t *lista) {
-    while (lista -> ocorrencia.status == 1) {
-        dados_ocorrencia(lista -> ocorrencia, stdout);
+    while (lista) {
+        if (lista -> ocorrencia.status == 1) {
+            dados_ocorrencia(lista -> ocorrencia, stdout);
+        }
         lista = lista -> prox;
     }
 }
 
 // ATENDIMENTO
-void listar_ocorrencia_viatura_atendimento() {
+void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista) {
     int viatura;
 
     printf("\nCodigo (viatura): ");
@@ -122,14 +121,15 @@ void listar_ocorrencia_viatura_atendimento() {
 
     printf("\n===== OCORRENCIA(S) ENCONTRADA(S) =====\n");
 
-    for (int i = 0; i < qtdocorrencias; i++) {
-        if (viatura == ocorrencias[i].viatura) {
-            dados_ocorrencia(ocorrencias[i]);
+    while (lista) {
+        if (viatura == lista -> ocorrencia.viatura) {
+            dados_ocorrencia(lista -> ocorrencia, stdout);
         }
+        lista = lista -> prox;
     }
 }
 
-void listar_ocorrencia_tipo_atendimento() {
+void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista) {
     int tipo;
 
     printf("\nLocalizar tipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
@@ -138,16 +138,16 @@ void listar_ocorrencia_tipo_atendimento() {
     printf("\n===== TIPO ENCONTRADO =====\n");
 
     for (int i = 0; i < qtdocorrencias; i++) {
-        if (tipo == ocorrencias[i].tipo && ocorrencias[i].status == 0) {
-            dados_ocorrencia(ocorrencias[i]);
+        if (tipo == lista -> ocorrencia.tipo && lista -> ocorrencia.status == 0) {
+            dados_ocorrencia(lista -> ocorrencia, stdout);
         }
     }
 }
 
-void listar_ocorrencia_data_atendimento() {
-    struct data inicial;
-    struct data final;
-    struct data aux;
+void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
+    data_t inicial;
+    data_t final;
+    data_t aux;
     
     printf("\nData inicial (dd/mm/aaaa): ");
     scanf("%d/%d/%d", &inicial.dia, &inicial.mes, &inicial.ano);
@@ -160,17 +160,17 @@ void listar_ocorrencia_data_atendimento() {
     printf("\n===== OCORRENCIA(S) ENCONTRADA(S) =====\n");
 
     for (int i = 0; i < qtdocorrencias; i++) {
-        aux = ocorrencias[i].data;
+        aux = lista -> ocorrencia.data;
 
         // comecar comparando o ano primeiro, ja que se o ano (da ocorrencia) for maior/menor do que o inicial/final (ano inicial/final digitado pelo usuario) o if nao precisa percorrer todas as verificacoes porque sao "ou". apenas o dia usa sinal de '>=' ou '<=' ja que se o ano e o mes sao iguais, o dia da ocorrencia, tambem entra na verificacao do usuario
-        if (ocorrencias[i].status == 0 &&
+        if (lista -> ocorrencia.status == 0 &&
             ((aux.ano > inicial.ano) || 
             (aux.ano == inicial.ano && aux.mes > inicial.mes) || 
             (aux.ano == inicial.ano && aux.mes == inicial.mes && aux.dia >= inicial.dia)) && 
             ((aux.ano < final.ano) || 
             (aux.ano == final.ano && aux.mes < final.mes) ||
             (aux.ano == final.ano && aux.mes == final.mes && aux.dia <= final.dia))) {
-            dados_ocorrencia(ocorrencias[i]);
+            dados_ocorrencia(lista -> ocorrencia);
         }
     }
 }
