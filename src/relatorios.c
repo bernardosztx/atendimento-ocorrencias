@@ -137,10 +137,11 @@ void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista) {
 
     printf("\n===== TIPO ENCONTRADO =====\n");
 
-    for (int i = 0; i < qtdocorrencias; i++) {
-        if (tipo == lista -> ocorrencia.tipo && lista -> ocorrencia.status == 0) {
+    while (lista) {
+        if (tipo == lista -> ocorrencia.tipo) {
             dados_ocorrencia(lista -> ocorrencia, stdout);
         }
+        lista = lista -> prox;
     }
 }
 
@@ -159,7 +160,7 @@ void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
 
     printf("\n===== OCORRENCIA(S) ENCONTRADA(S) =====\n");
 
-    for (int i = 0; i < qtdocorrencias; i++) {
+    while (lista) {
         aux = lista -> ocorrencia.data;
 
         // comecar comparando o ano primeiro, ja que se o ano (da ocorrencia) for maior/menor do que o inicial/final (ano inicial/final digitado pelo usuario) o if nao precisa percorrer todas as verificacoes porque sao "ou". apenas o dia usa sinal de '>=' ou '<=' ja que se o ano e o mes sao iguais, o dia da ocorrencia, tambem entra na verificacao do usuario
@@ -170,7 +171,8 @@ void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
             ((aux.ano < final.ano) || 
             (aux.ano == final.ano && aux.mes < final.mes) ||
             (aux.ano == final.ano && aux.mes == final.mes && aux.dia <= final.dia))) {
-            dados_ocorrencia(lista -> ocorrencia);
+            dados_ocorrencia(lista -> ocorrencia, stdout);
         }
+        lista = lista -> prox;
     }
 }

@@ -13,11 +13,11 @@ viatura_t cadastrar_viatura(controle_viaturas_t *controle) {
 
     printf("\n===== INCLUIR NOVA VIATURA =====\n");
 
-    if (controle -> ultimo == NULL) controle -> ultimo -> viatura.codigo = 1;
-    else {controle -> ultimo -> viatura.codigo + 1;}
+    if (controle -> ultimo == NULL) viatura.codigo = 1;
+    else {viatura.codigo = controle -> ultimo -> viatura.codigo + 1;}
 
-    printf("\nCodigo: %i\n", controle -> ultimo + 1);
-    // se controle -> ultimo for NULL, é 1 senão, é o código guardado no ultimo + 1
+    printf("\nCodigo: %i\n", viatura.codigo);
+    // se a lista estiver vazia o código é 1, senão é o código do último + 1
 
     printf("\nTipo (C/M): ");
     scanf("%c", &viatura.tipo);
@@ -78,10 +78,10 @@ ocorrencia_t cadastrar_ocorrencia(controle_ocorrencias_t *controle) {
 
     printf("\n===== INCLUIR NOVA OCORRENCIA =====\n");
 
-    if (controle -> ultimo == NULL) controle -> ultimo -> ocorrencia.codigo = 1;
-    else {controle -> ultimo -> ocorrencia.codigo + 1;}
+    if (controle -> ultimo == NULL) ocorrencia.codigo = 1;
+    else {ocorrencia.codigo = controle -> ultimo -> ocorrencia.codigo + 1;}
 
-    printf("\nCodigo: %i\n", controle -> ultimo + 1);
+    printf("\nCodigo: %i\n", ocorrencia.codigo);
 
     printf("\nTipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
     scanf("%i", &ocorrencia.tipo);
