@@ -9,6 +9,13 @@
 
 typedef char str[TSTR];
 
+typedef struct data {
+    // data separada para conseguir comparar dia, mes e ano em ordem na funcao de atendimento de ocorrencias por intervalo de data
+    int dia;
+    int mes;
+    int ano;
+} data_t;
+
 typedef struct viatura {
     int codigo;
     char tipo; // Carro = 'C' / Moto = 'M'
@@ -47,14 +54,5 @@ typedef struct controle_ocorrencia {
     no_ocorrencia_t *primeiro;
     no_ocorrencia_t *ultimo;
 } controle_ocorrencia_t;
-
-typedef struct data {
-    // data separada para conseguir comparar dia, mes e ano em ordem na funcao de atendimento de ocorrencias por intervalo de data
-    int dia;
-    int mes;
-    int ano;
-} data_t;
-
-
 
 #endif
