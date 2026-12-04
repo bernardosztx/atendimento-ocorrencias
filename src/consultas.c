@@ -12,7 +12,7 @@ no_viatura_t *localizar_frota(no_viatura_t *lista, int codigo) {
 void localizar_codigo_frota(no_viatura_t *lista, int codigo) {
     no_viatura_t *no = localizar_frota(lista, codigo);
 
-    if (no) dados_frota(lista -> viatura, stdout);
+    if (no) dados_frota(no -> viatura, stdout);
 
     else {printf("\n===== CODIGO INEXISTENTE =====\n");}
 }
@@ -48,7 +48,7 @@ no_ocorrencia_t *localizar_ocorrencia(no_ocorrencia_t *lista, int codigo) {
 void localizar_codigo_ocorrencia(no_ocorrencia_t *lista, int codigo) {
     no_ocorrencia_t *no = localizar_ocorrencia(lista, codigo);
 
-    if (no) dados_ocorrencia(lista -> ocorrencia, stdout);
+    if (no) dados_ocorrencia(no -> ocorrencia, stdout);
     
     else {printf("\n===== CODIGO INEXISTENTE =====\n");}
 }
