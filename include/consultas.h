@@ -1,11 +1,13 @@
 #ifndef CONSULTAS_H
 #define CONSULTAS_H
 
+#include "tipos.h"
+
 // FROTA
 no_viatura_t *localizar_frota(no_viatura_t *lista, int codigo);
 void localizar_codigo_frota(no_viatura_t *lista, int codigo);
 void localizar_modelo_frota(no_viatura_t *lista, str modelo);
-baixa_frota(no_viatura_t *lista, int codigo);
+void baixa_frota(no_viatura_t *lista, int codigo);
 
 // OCORRENCIA
 no_ocorrencia_t *localizar_ocorrencia(no_ocorrencia_t *lista, int codigo);
