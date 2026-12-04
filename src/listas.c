@@ -1,35 +1,21 @@
 #include "../include/listas.h"
 
 // FROTA
-void inicializar_frota(controle_frota_t *frotas) {
-
+void inicializar_viatura(controle_viatura_t *viaturas) {
+    viaturas -> primeiro = NULL;
+    viaturas -> primeiro = NULL;
 }
 
-void cadastrar_frota() {
+void cadastrar_viatura() {
 
 }
-
-
-
 
 // OCORRENCIA
-void inicializar_ocorrencia(controle_ocorrencia_t *clientes) {
-
+void inicializar_ocorrencia(controle_ocorrencia_t *ocorrencias) {
+    ocorrencias -> primeiro = NULL;
+    ocorrencias -> primeiro = NULL;
 }
 
 void cadastrar_ocorrencia() {
 
 }
-
-
-
-
-//ATENDIMENTO
-void inicializar_atendimento(controle_atendimento_t *vendas) {
-
-}
-
-void atender_ocorrencia_atendimento() {
-
-}
-

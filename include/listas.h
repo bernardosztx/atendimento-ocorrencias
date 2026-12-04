@@ -4,8 +4,8 @@
 #include "tipos.h"
 
 // FROTA
-void cadastrar_frota();
-void inicializar_frota(controle_frota_t *frotas);
+void cadastrar_viatura();
+void inicializar_viatura(controle_viatura_t *viaturas);
 
 // OCORRENCIA
 void cadastrar_ocorrencia();
