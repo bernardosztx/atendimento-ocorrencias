@@ -1,4 +1,4 @@
-GCC = gcc
+GCC = gcc -Wall
 LIMPAR = rm
 SRC = ./src/
 INCLUDE = ./include/

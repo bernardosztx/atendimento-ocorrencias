@@ -61,14 +61,27 @@ void sub_menu_frota(controle_viaturas_t *frota) {
                 break;
             
             case 4:
+                printf("\nLocalizar modelo: ");
+                fgets(modelo, TSTR, stdin);
+                modelo[strlen(modelo) - 1] = '\0';
+                maiuscula(modelo);
+
+                printf("\n===== MODELO(S) ENCONTRADO(S) =====\n");
                 localizar_modelo_frota(frota -> primeiro, modelo);
                 break;
 
             case 5:
+                printf("\nLocalizar codigo: ");
+                scanf("%i", &codigo);
+
                 baixa_frota(frota -> primeiro, codigo);
                 break;
 
             case 6:
+                printf("\nLocalizar codigo: ");
+                scanf("%i", &codigo);
+                getchar();
+
                 localizar_codigo_frota(frota -> primeiro, codigo);
                 break;
             
@@ -80,22 +93,6 @@ void sub_menu_frota(controle_viaturas_t *frota) {
         }
     } while (opc != 0);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // OCORRENCIA
 int menu_ocorrencia(void) {
@@ -142,10 +139,17 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
                 break;
 
             case 5:
+                printf("\nLocalizar codigo: ");
+                scanf("%i", &codigo);
+
                 localizar_codigo_ocorrencia(ocorrencias -> primeiro, codigo);
                 break;
 
             case 6:
+                printf("\nLocalizar tipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
+                scanf("%i", &tipo);
+                getchar();
+
                 localizar_tipo_ocorrencia(ocorrencias -> primeiro, tipo);
                 break;
             
@@ -157,12 +161,6 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
         }
     } while (opc != 0);
 }
-
-
-
-
-
-
 
 // ATENDIMENTO
 int menu_atendimento(void) {
