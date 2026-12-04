@@ -1,7 +1,7 @@
 #include "../include/listas.h"
 
 // FROTA
-void inicializar_viatura(controle_viatura_t *viaturas) {
+void inicializar_viatura(controle_viaturas_t *viaturas) {
     viaturas -> primeiro = NULL;
     viaturas -> ultimo = NULL;
 }
@@ -53,8 +53,18 @@ no_viatura_t *cadastrar_no_viatura(viatura_t viatura) {
     return no;
 }
 
+void inserir_no_viatura(controle_viaturas_t *controle, no_viatura_t *no) {
+    if (!controle -> primeiro && !controle -> ultimo) {
+        controle -> primeiro = controle -> ultimo = no;        
+    }
+    else {
+        controle -> ultimo -> prox = no;
+        controle -> ultimo = no;
+    }
+}
+
 // OCORRENCIA
-void inicializar_ocorrencia(controle_ocorrencia_t *ocorrencias) {
+void inicializar_ocorrencia(controle_ocorrencias_t *ocorrencias) {
     ocorrencias -> primeiro = NULL;
     ocorrencias -> ultimo = NULL;
 }
@@ -98,4 +108,14 @@ no_ocorrencia_t *cadastrar_no_ocorrencia(ocorrencia_t ocorrencia) {
     no -> prox = NULL;
 
     return no;    
+}
+
+void inserir_no_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no) {
+    if (!controle -> primeiro && !controle -> ultimo) {
+        controle -> primeiro = controle -> ultimo = no;        
+    }
+    else {
+        controle -> ultimo -> prox = no;
+        controle -> ultimo = no;
+    }
 }

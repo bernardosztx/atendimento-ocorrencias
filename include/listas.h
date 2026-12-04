@@ -5,12 +5,14 @@
 
 // FROTA
 void cadastrar_viatura();
-void inicializar_viatura(controle_viatura_t *viaturas);
+void inicializar_viatura(controle_viaturas_t *viaturas);
 no_viatura_t *cadastrar_no_viatura(viatura_t viatura);
+void inserir_no_viatura(controle_viaturas_t *controle, no_viatura_t *no);
 
 // OCORRENCIA
 void cadastrar_ocorrencia();
-void inicializar_ocorrencia(controle_ocorrencia_t *ocorrencias);
+void inicializar_ocorrencia(controle_ocorrencias_t *ocorrencias);
 no_ocorrencia_t *cadastrar_no_ocorrencia(ocorrencia_t ocorrencia);
+void inserir_no_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no);
 
 #endif

@@ -45,14 +45,14 @@ typedef struct no_ocorrencia {
     struct no_ocorrencia *prox;
 } no_ocorrencia_t;
 
-typedef struct controle_viatura {
+typedef struct controle_viaturas {
     no_viatura_t *primeiro;
     no_viatura_t *ultimo;
-} controle_viatura_t;
+} controle_viaturas_t;
 
-typedef struct controle_ocorrencia {
+typedef struct controle_ocorrencias {
     no_ocorrencia_t *primeiro;
     no_ocorrencia_t *ultimo;
-} controle_ocorrencia_t;
+} controle_ocorrencias_t;
 
 #endif
