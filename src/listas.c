@@ -70,6 +70,7 @@ void inserir_no_viatura(controle_viaturas_t *controle, no_viatura_t *no) {
 void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrencias, no_viatura_t *no) {
     no_viatura_t *anterior = NULL;
     no_ocorrencia_t *ocorrencia = NULL;
+    no_ocorrencia_t *proximo = NULL;
 
     if (!no) {
         printf("\n===== CODIGO INEXISTENTE =====\n");
@@ -79,9 +80,11 @@ void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorren
         ocorrencia = ocorrencias -> primeiro;
 
         while (ocorrencia) {
+            proximo = ocorrencia -> prox;
+
             if (ocorrencia -> ocorrencia.viatura == no -> viatura.codigo) excluir_ocorrencia(ocorrencias, ocorrencia);
         
-            ocorrencia = ocorrencia -> prox;
+            ocorrencia = proximo;
         }
 
         if (frota -> primeiro == no) {
