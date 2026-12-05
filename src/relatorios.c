@@ -36,10 +36,12 @@ void cadastrados_frota(no_viatura_t *lista, FILE *fp) {
     }
 }
 
-void ativas_frota(no_viatura_t *lista) {
+void ativas_frota(no_viatura_t *lista, FILE *fp) {
+    if (fp != stdout) cabecalho_csv_frota(fp);
+
     while (lista) {
         if (lista -> viatura.situacao == 1) {
-            dados_frota(lista -> viatura, stdout);
+            mostrar_viatura(lista -> viatura, fp);
         }
         lista = lista -> prox;
     }
@@ -89,9 +91,11 @@ void dados_ocorrencia(ocorrencia_t o, FILE *fp) {
     }
 }
 
-void cadastrados_ocorrencia(no_ocorrencia_t *lista) {
+void cadastrados_ocorrencia(no_ocorrencia_t *lista, FILE *fp) {
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
-        dados_ocorrencia(lista -> ocorrencia, stdout);
+        mostrar_ocorrencia(lista -> ocorrencia, fp);
         lista = lista -> prox;
     }
 }
@@ -136,7 +140,7 @@ void mostrar_viatura(viatura_t v, FILE *fp) {
 }
 
 // ATENDIMENTO
-void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista) {
+void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista, FILE *fp) {
     int viatura;
 
     printf("\nCodigo (viatura): ");
@@ -144,9 +148,11 @@ void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista) {
 
     printf("\n===== OCORRENCIA(S) ENCONTRADA(S) =====\n");
 
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
         if (viatura == lista -> ocorrencia.viatura) {
-            dados_ocorrencia(lista -> ocorrencia, stdout);
+            mostrar_ocorrencia(lista -> ocorrencia, fp);
         }
         lista = lista -> prox;
     }

@@ -57,13 +57,13 @@ void sub_menu_frota(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrenc
 
             case 2:
                 saida = escolher_saida();
-                cadastrados_frota(frota -> primeiro);
+                cadastrados_frota(frota -> primeiro, saida);
                 fechar_saida(saida);
                 break;
 
             case 3:
                 saida = escolher_saida();
-                ativas_frota(frota -> primeiro);
+                ativas_frota(frota -> primeiro, saida);
                 fechar_saida(saida);
                 break;
             
@@ -147,19 +147,19 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
 
             case 2:
                 saida = escolher_saida();
-                cadastrados_ocorrencia(ocorrencias -> primeiro);
+                cadastrados_ocorrencia(ocorrencias -> primeiro, saida);
                 fechar_saida(saida);
                 break;
 
             case 3:
                 saida = escolher_saida();
-                atendidas_ocorrencia(ocorrencias -> primeiro);
+                atendidas_ocorrencia(ocorrencias -> primeiro, saida);
                 fechar_saida(saida);
                 break;
             
             case 4:
                 saida = escolher_saida();
-                pendentes_ocorrencia(ocorrencias -> primeiro);
+                pendentes_ocorrencia(ocorrencias -> primeiro, saida);
                 fechar_saida(saida);
                 break;
 
@@ -228,19 +228,19 @@ void sub_menu_atendimento(controle_viaturas_t *frota, controle_ocorrencias_t *oc
 
             case 2:
                 saida = escolher_saida();
-                listar_ocorrencia_viatura_atendimento(ocorrencias->primeiro);
+                listar_ocorrencia_viatura_atendimento(ocorrencias->primeiro, saida);
                 fechar_saida(saida);
                 break;
 
             case 3:
                 saida = escolher_saida();
-                listar_ocorrencia_tipo_atendimento(ocorrencias->primeiro);
+                listar_ocorrencia_tipo_atendimento(ocorrencias->primeiro, saida);
                 fechar_saida(saida);
                 break;
             
             case 4:
                 saida = escolher_saida();
-                listar_ocorrencia_data_atendimento(ocorrencias->primeiro);
+                listar_ocorrencia_data_atendimento(ocorrencias->primeiro, saida);
                 fechar_saida(saida);
                 break;
             
