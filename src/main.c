@@ -1,5 +1,6 @@
 #include "../include/menus.h"
 #include "../include/listas.h"
+#include "../include/arquivos.h"
 
 int main() {
     int opc_principal;
@@ -8,6 +9,9 @@ int main() {
 
     inicializar_viatura(&frota);
     inicializar_ocorrencia(&ocorrencias);
+
+    ler_viaturas(&frota);
+    ler_ocorrencias(&ocorrencias);
 
     do {
         opc_principal = menu_principal();
@@ -31,7 +35,13 @@ int main() {
 
             default: printf("\n===== ENTRADA INVALIDA =====\n");
         }
-    } while (opc_principal != 0);    
+    } while (opc_principal != 0);
+
+    salvar_viaturas(frota.primeiro);
+    salvar_ocorrencias(ocorrencias.primeiro);
+
+    liberar_viaturas(&frota);
+    liberar_ocorrencias(&ocorrencias);
     
     return 0;
 }

@@ -86,10 +86,8 @@ void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorren
 
         if (frota -> primeiro == no) {
             frota -> primeiro = no -> prox;
-        }
-        
-        else if (frota -> primeiro == NULL) {
-            frota -> ultimo = NULL;
+
+            if (frota -> primeiro == NULL) frota -> ultimo = NULL;
         }
 
         else {
@@ -98,13 +96,14 @@ void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorren
             anterior -> prox = no -> prox;
 
             if (frota -> ultimo == no) frota -> ultimo = anterior;
-
-            free(no);
-            
-            printf("\n===== VIATURA EXCLUIDA =====\n");
         }
+
+        free(no);
+
+        printf("\n===== VIATURA EXCLUIDA =====\n");
     }
 }
+
 
 // OCORRENCIA
 void inicializar_ocorrencia(controle_ocorrencias_t *controle) {
@@ -177,6 +176,9 @@ void excluir_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no) {
         if (controle -> primeiro == NULL) controle -> ultimo = NULL;
 
         free(no);
+
+        printf("\n===== OCORRENCIA EXCLUIDA =====\n");
+
     }
 
     else {
@@ -188,7 +190,8 @@ void excluir_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no) {
         if (controle -> ultimo == no) controle -> ultimo = anterior;
 
         free(no);
-    }
 
-    printf("\n===== OCORRENCIA EXCLUIDA =====\n");
+        printf("\n===== OCORRENCIA EXCLUIDA =====\n");
+    }
+    
 }
