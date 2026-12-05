@@ -67,6 +67,25 @@ void inserir_no_viatura(controle_viaturas_t *controle, no_viatura_t *no) {
     }
 }
 
+void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrencias, no_viatura_t *no) {
+    no_viatura_t *anterior = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+
+    if (!no) {
+        printf("\n===== CODIGO INEXISTENTE =====\n");
+        return NULL;
+    }
+
+    else {
+        ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+
+        while (ocorrencia) {
+            excluir_ocorrencia(ocorrencias, ocorrencia);
+            ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+        }
+    }
+}
+
 // OCORRENCIA
 void inicializar_ocorrencia(controle_ocorrencias_t *controle) {
     controle -> primeiro = NULL;
@@ -124,3 +143,41 @@ void inserir_no_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no
         controle -> ultimo = no;
     }
 }
+
+void excluir_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no) {
+    no_viatura_t *anterior = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+
+    if (!no) {
+        printf("\n===== CODIGO INEXISTENTE =====\n");
+        return NULL;
+    }
+
+    else if (no  == controle->primeiro) {
+        controle -> primeiro = no -> prox;
+        controle -> ultimo = NULL;
+    }
+
+    else {
+        no_ocorrencia_t *anterior = NULL;
+
+        for (atual->prox == no)
+    }
+}
+
+    no_viatura_t *anterior = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+
+    if (!no) {
+        printf("\n===== CODIGO INEXISTENTE =====\n");
+        return NULL;
+    }
+
+    else {
+        ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+
+        while (ocorrencia) {
+            excluir_ocorrencia(ocorrencias, ocorrencia);
+            ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+        }
+    }
