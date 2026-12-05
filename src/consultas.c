@@ -69,12 +69,12 @@ void atender_ocorrencia_atendimento(no_viatura_t *frota, no_ocorrencia_t *ocorre
     no_viatura_t *posv;
     no_ocorrencia_t *posc;
     
-    pendentes_ocorrencia(ocorrencias);
+    pendentes_ocorrencia(ocorrencias, stdout);
 
     printf("\nCodigo (ocorrencia): ");
     scanf("%i", &cod);
 
-    ativas_frota(frota);
+    ativas_frota(frota, stdout);
 
     printf("\nCodigo (viatura): ");
     scanf("%i", &viatura);

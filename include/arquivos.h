@@ -13,4 +13,8 @@ void salvar_ocorrencias(no_ocorrencia_t *lista);
 void ler_ocorrencias(controle_ocorrencias_t *controle);
 void liberar_ocorrencias(controle_ocorrencias_t *controle);
 
+// HTML
+void exportar_dados_viaturas_html(no_viatura_t *lista);
+void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista);
+
 #endif

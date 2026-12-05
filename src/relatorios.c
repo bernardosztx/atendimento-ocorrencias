@@ -27,9 +27,11 @@ void dados_frota(viatura_t v, FILE *fp) {
     } 
 }
 
-void cadastrados_frota(no_viatura_t *lista) {
+void cadastrados_frota(no_viatura_t *lista, FILE *fp) {
+    if (fp != stdout) cabecalho_csv_frota(fp);
+
     while (lista) {
-        dados_frota(lista -> viatura, stdout);
+        mostrar_viatura(lista -> viatura, fp);
         lista = lista -> prox;
     }
 }
@@ -112,6 +114,27 @@ void pendentes_ocorrencia(no_ocorrencia_t *lista) {
     }
 }
 
+void cabecalho_csv_frota(FILE *fp) {
+    fprintf(fp, "Codigo; Tipo; Fabricante; Modelo; Ano; Valor; Situacao\n");
+}
+
+void csv_frota(viatura_t v, FILE *fp) {
+    fprintf(fp, "%i;", v.codigo);
+    fprintf(fp, "%c;", v.tipo);
+    fprintf(fp, "%s;", v.fabricante);
+    fprintf(fp, "%s;", v.modelo);
+    fprintf(fp, "%i;", v.ano);
+    fprintf(fp, "%.2f;", v.valor);
+
+    if (v.situacao == 1) fprintf(fp, "Ativa\n");
+    else fprintf(fp, "Baixada\n");
+}
+
+void mostrar_viatura(viatura_t v, FILE *fp) {
+    if (fp == stdout) dados_frota(v, fp);
+    else csv_frota(v, fp);
+}
+
 // ATENDIMENTO
 void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista) {
     int viatura;
@@ -175,4 +198,25 @@ void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
         }
         lista = lista -> prox;
     }
+}
+
+void cabecalho_csv_ocorrencia(FILE *fp) {
+    fprintf(fp, "Codigo; Tipo; Data; Nome; Status; Viatura\n");
+}
+
+void csv_ocorrencia(ocorrencia_t o, FILE *fp) {
+    fprintf(fp, "%i;", o.codigo);
+    fprintf(fp, "%i;", o.tipo);
+    fprintf(fp, "%d/%d/%d;", o.data.dia, o.data.mes, o.data.ano);
+    fprintf(fp, "%s;", o.nome);
+
+    if (o.status == 0) fprintf(fp, "Atendida;");
+    else fprintf(fp, "Pendente;");
+
+    fprintf(fp, "%i\n", o.viatura);
+}
+
+void mostrar_ocorrencia(ocorrencia_t o, FILE *fp) {
+    if (fp == stdout) dados_ocorrencia(o, fp);
+    else csv_ocorrencia(o, fp);
 }

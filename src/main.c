@@ -29,6 +29,12 @@ int main() {
                 sub_menu_atendimento(&frota, &ocorrencias);
                 break;
 
+            case 4:
+                exportar_dados_viaturas_html(frota.primeiro);
+                exportar_dados_ocorrencias_html(ocorrencias.primeiro);
+                printf("\n===== DADOS EXPORTADOS PARA HTML =====\n");
+                break;
+                
             case 0:
                 printf("\n===== PROGRAMA ENCERRADO =====\n");
                 break;

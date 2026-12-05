@@ -11,6 +11,7 @@ int menu_principal(void) {
     printf("\n1 - Cadastro de frotas\n");
     printf("\n2 - Cadastro de ocorrencia\n");
     printf("\n3 - Atendimento de ocorrencia\n");
+    printf("\n4 - Exportar dados para HTML\n");
     printf("\n0 - Encerrar o programa\n");
     printf("\nusr::");
 
@@ -45,6 +46,7 @@ void sub_menu_frota(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrenc
     int opc;
     int codigo;
     str modelo;
+    FILE *saida = NULL;
 
     do {
         opc = menu_frota();
@@ -54,11 +56,15 @@ void sub_menu_frota(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrenc
                 break;
 
             case 2:
+                saida = escolher_saida();
                 cadastrados_frota(frota -> primeiro);
+                fechar_saida(saida);
                 break;
 
             case 3:
+                saida = escolher_saida();
                 ativas_frota(frota -> primeiro);
+                fechar_saida(saida);
                 break;
             
             case 4:
@@ -130,6 +136,7 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
     int opc;
     int codigo;
     int tipo;
+    FILE *saida = NULL;
 
     do {
         opc = menu_ocorrencia();
@@ -139,15 +146,21 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
                 break;
 
             case 2:
+                saida = escolher_saida();
                 cadastrados_ocorrencia(ocorrencias -> primeiro);
+                fechar_saida(saida);
                 break;
 
             case 3:
+                saida = escolher_saida();
                 atendidas_ocorrencia(ocorrencias -> primeiro);
+                fechar_saida(saida);
                 break;
             
             case 4:
+                saida = escolher_saida();
                 pendentes_ocorrencia(ocorrencias -> primeiro);
+                fechar_saida(saida);
                 break;
 
             case 5:
@@ -204,6 +217,7 @@ int menu_atendimento(void) {
 
 void sub_menu_atendimento(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrencias) {
     int opc;
+    FILE *saida = NULL;
 
     do {
         opc = menu_atendimento();
@@ -213,15 +227,21 @@ void sub_menu_atendimento(controle_viaturas_t *frota, controle_ocorrencias_t *oc
                 break;
 
             case 2:
+                saida = escolher_saida();
                 listar_ocorrencia_viatura_atendimento(ocorrencias->primeiro);
+                fechar_saida(saida);
                 break;
 
             case 3:
+                saida = escolher_saida();
                 listar_ocorrencia_tipo_atendimento(ocorrencias->primeiro);
+                fechar_saida(saida);
                 break;
             
             case 4:
+                saida = escolher_saida();
                 listar_ocorrencia_data_atendimento(ocorrencias->primeiro);
+                fechar_saida(saida);
                 break;
             
             case 0:
