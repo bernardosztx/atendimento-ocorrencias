@@ -100,19 +100,23 @@ void cadastrados_ocorrencia(no_ocorrencia_t *lista, FILE *fp) {
     }
 }
 
-void atendidas_ocorrencia(no_ocorrencia_t *lista) {
+void atendidas_ocorrencia(no_ocorrencia_t *lista, FILE *fp) {
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
         if (lista -> ocorrencia.status == 0) {
-            dados_ocorrencia(lista -> ocorrencia, stdout);
+            mostrar_ocorrencia(lista -> ocorrencia, fp);
         }
         lista = lista -> prox;
     }
 }
 
-void pendentes_ocorrencia(no_ocorrencia_t *lista) {
+void pendentes_ocorrencia(no_ocorrencia_t *lista, FILE *fp) {
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
         if (lista -> ocorrencia.status == 1) {
-            dados_ocorrencia(lista -> ocorrencia, stdout);
+            mostrar_ocorrencia(lista -> ocorrencia, fp);
         }
         lista = lista -> prox;
     }
@@ -158,7 +162,7 @@ void listar_ocorrencia_viatura_atendimento(no_ocorrencia_t *lista, FILE *fp) {
     }
 }
 
-void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista) {
+void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista, FILE *fp) {
     int tipo;
 
     printf("\nLocalizar tipo (0 = Assalto, 1 = Latrocinio, 2 = Roubo, 3 = Furto, 4 = Acidente de transito, 5 = Outro): ");
@@ -166,15 +170,17 @@ void listar_ocorrencia_tipo_atendimento(no_ocorrencia_t *lista) {
 
     printf("\n===== TIPO ENCONTRADO =====\n");
 
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
         if (lista -> ocorrencia.status == 0 && tipo == lista -> ocorrencia.tipo) {
-            dados_ocorrencia(lista -> ocorrencia, stdout);
+            mostrar_ocorrencia(lista -> ocorrencia, fp);
         }
         lista = lista -> prox;
     }
 }
 
-void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
+void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista, FILE *fp) {
     data_t inicial;
     data_t final;
     data_t aux;
@@ -189,6 +195,8 @@ void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
 
     printf("\n===== OCORRENCIA(S) ENCONTRADA(S) =====\n");
 
+    if (fp != stdout) cabecalho_csv_ocorrencia(fp);
+
     while (lista) {
         aux = lista -> ocorrencia.data;
 
@@ -200,7 +208,7 @@ void listar_ocorrencia_data_atendimento(no_ocorrencia_t *lista) {
             ((aux.ano < final.ano) || 
             (aux.ano == final.ano && aux.mes < final.mes) ||
             (aux.ano == final.ano && aux.mes == final.mes && aux.dia <= final.dia))) {
-            dados_ocorrencia(lista -> ocorrencia, stdout);
+            mostrar_ocorrencia(lista -> ocorrencia, fp);
         }
         lista = lista -> prox;
     }
