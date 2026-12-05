@@ -14,7 +14,7 @@ int main() {
         
         switch (opc_principal) {
             case 1: 
-                sub_menu_frota(&frota);
+                sub_menu_frota(&frota, &ocorrencias);
                 break;
 
             case 2:

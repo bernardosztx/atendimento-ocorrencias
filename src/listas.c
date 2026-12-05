@@ -73,15 +73,35 @@ void excluir_viatura(controle_viaturas_t *frota, controle_ocorrencias_t *ocorren
 
     if (!no) {
         printf("\n===== CODIGO INEXISTENTE =====\n");
-        return NULL;
     }
 
     else {
-        ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+        ocorrencia = ocorrencias -> primeiro;
 
         while (ocorrencia) {
-            excluir_ocorrencia(ocorrencias, ocorrencia);
-            ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
+            if (ocorrencia -> ocorrencia.viatura == no -> viatura.codigo) excluir_ocorrencia(ocorrencias, ocorrencia);
+        
+            ocorrencia = ocorrencia -> prox;
+        }
+
+        if (frota -> primeiro == no) {
+            frota -> primeiro = no -> prox;
+        }
+        
+        else if (frota -> primeiro == NULL) {
+            frota -> ultimo = NULL;
+        }
+
+        else {
+            for (anterior = frota -> primeiro; anterior -> prox != no; anterior = anterior -> prox);
+
+            anterior -> prox = no -> prox;
+
+            if (frota -> ultimo == no) frota -> ultimo = anterior;
+
+            free(no);
+            
+            printf("\n===== VIATURA EXCLUIDA =====\n");
         }
     }
 }
@@ -145,39 +165,30 @@ void inserir_no_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no
 }
 
 void excluir_ocorrencia(controle_ocorrencias_t *controle, no_ocorrencia_t *no) {
-    no_viatura_t *anterior = NULL;
-    no_ocorrencia_t *ocorrencia = NULL;
+    no_ocorrencia_t *anterior = NULL;
 
     if (!no) {
         printf("\n===== CODIGO INEXISTENTE =====\n");
-        return NULL;
     }
 
-    else if (no  == controle->primeiro) {
+    else if (no  == controle -> primeiro) {
         controle -> primeiro = no -> prox;
-        controle -> ultimo = NULL;
+
+        if (controle -> primeiro == NULL) controle -> ultimo = NULL;
+
+        free(no);
     }
 
     else {
-        no_ocorrencia_t *anterior = NULL;
 
-        for (atual->prox == no)
+        for (anterior = controle -> primeiro; anterior -> prox != no; anterior = anterior -> prox);
+
+        anterior -> prox = no -> prox;
+
+        if (controle -> ultimo == no) controle -> ultimo = anterior;
+
+        free(no);
     }
+
+    printf("\n===== OCORRENCIA EXCLUIDA =====\n");
 }
-
-    no_viatura_t *anterior = NULL;
-    no_ocorrencia_t *ocorrencia = NULL;
-
-    if (!no) {
-        printf("\n===== CODIGO INEXISTENTE =====\n");
-        return NULL;
-    }
-
-    else {
-        ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
-
-        while (ocorrencia) {
-            excluir_ocorrencia(ocorrencias, ocorrencia);
-            ocorrencia = localizar_ocorrencia_viatura(ocorrencias -> primeiro, no -> viatura.codigo);
-        }
-    }

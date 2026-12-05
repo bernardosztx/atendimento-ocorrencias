@@ -31,6 +31,7 @@ int menu_frota(void) {
     printf("\n4 - Listar viaturas por modelo\n");
     printf("\n5 - Dar baixa em uma viatura\n");
     printf("\n6 - Consultar viatura por codigo\n");
+    printf("\n7 - Excluir viatura\n");
     printf("\n0 - Voltar\n");
     printf("\nusr::");
 
@@ -40,7 +41,7 @@ int menu_frota(void) {
     return opc;
 }
 
-void sub_menu_frota(controle_viaturas_t *frota) {
+void sub_menu_frota(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrencias) {
     int opc;
     int codigo;
     str modelo;
@@ -85,6 +86,15 @@ void sub_menu_frota(controle_viaturas_t *frota) {
 
                 localizar_codigo_frota(frota -> primeiro, codigo);
                 break;
+
+            case 7:
+                printf("\nLocalizar codigo: ");
+                scanf("%i", &codigo);
+                getchar();
+
+                excluir_viatura(frota, ocorrencias, localizar_frota(frota -> primeiro, codigo));
+
+                break;
             
             case 0:
                 printf("\n===== VOLTAR =====\n");
@@ -106,6 +116,7 @@ int menu_ocorrencia(void) {
     printf("\n4 - Listar ocorrencias pendentes\n");
     printf("\n5 - Consultar ocorrencia por codigo\n");
     printf("\n6 - Consultar ocorrencia por tipo\n");
+    printf("\n7 - Excluir ocorrencia\n");
     printf("\n0 - Voltar\n");
     printf("\nusr::");
 
@@ -153,6 +164,15 @@ void sub_menu_ocorrencia(controle_ocorrencias_t *ocorrencias) {
                 getchar();
 
                 localizar_tipo_ocorrencia(ocorrencias -> primeiro, tipo);
+                break;
+
+            case 7:
+                printf("\nLocalizar codigo: ");
+                scanf("%i", &codigo);
+                getchar();
+
+                excluir_ocorrencia(ocorrencias, localizar_ocorrencia(ocorrencias -> primeiro, codigo));
+
                 break;
             
             case 0:

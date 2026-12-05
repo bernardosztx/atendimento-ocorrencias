@@ -7,7 +7,7 @@ int menu_principal();
 
 // FROTA
 int menu_frota();
-void sub_menu_frota(controle_viaturas_t *frota);
+void sub_menu_frota(controle_viaturas_t *frota, controle_ocorrencias_t *ocorrencias);
 
 // OCORRENCIA
 int menu_ocorrencia();
